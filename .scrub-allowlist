@@ -4,6 +4,10 @@ path:testing/test-resources/Sources/pgp-keys/*
 path:Test Project/Sources/pgp-keys/*
 receiver@testpgp.com
 sender@testpgp.com
+# testpgp.com is the fictional test identity domain; generate-test-keys.sh builds the
+# address as $lc@testpgp.com.
+re:.*@testpgp\.com
+testpgp.com
 # Placeholder addresses in the docs and test flows.
 email@domain.com
 sender-pgpkeys@email.com

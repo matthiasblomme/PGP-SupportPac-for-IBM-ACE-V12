@@ -50,6 +50,13 @@ Based on compiled code from [MyOpenTech-PGP-SupportPac](https://github.com/matth
 | 13.0.8.1 | ✅ Tested and validated | 2026-08-11 | Standalone, node-managed and container all pass. On 13.0.8 container images call-home must be disabled before the server will start - see [testing/docker/README.md](testing/docker/README.md) |
 | 13.0.9.0 | Tested and validated | 2026-10-12 | Standalone, node-managed and container (`13.0.9.0-r1`) all pass. The call-home workaround is still needed on 13.0.9 container images |
 
+### Key Size Status
+
+| RSA Key Size | Status | Date | Notes |
+|--------------|--------|------|-------|
+| 1024 bit | Tested and validated | 2026-02-12 | pgpkeytool default; test keys up to and including the 13.0.9.0 validation |
+| 2048 bit | Tested and validated | 2026-12-22 | ACE 13.0.9.0 standalone: encrypt + decrypt round trip passes with no configuration changes. Generate with `-kr 2048`; the test keys in [testing/test-resources](testing/test-resources/README.md) are 2048 bit |
+
 ## What's Included
 
 ### JAR Files
