@@ -51,6 +51,8 @@ Test PGP keys for encryption/decryption:
 
 **Passphrase:** `passw0rd` (for all test keys)
 
+**Key size:** 2048-bit RSA (pgpkeytool's default is 1024; the keys are generated with `-kr 2048`)
+
 #### TestPGP_App/
 Message flow application containing:
 - `pgp/encrypt.msgflow` - Encryption flow
@@ -136,11 +138,15 @@ Used by Docker testing:
 4. Commit changes
 
 ### To Update PGP Keys
-1. Generate new keys using `pgpkeytool`
-2. Update all repository files
-3. Update policy passphrases if changed
-4. Test encryption/decryption
-5. Document passphrase changes
+1. Regenerate keys and all repository files with `generate-test-keys.sh [keysize]`
+   (Git Bash; default 2048). Point `JAVA` at a JDK 17, e.g.
+   `JAVA="C:/Program Files/IBM/ACE/13.0.9.0/common/java17/bin/java.exe" ./generate-test-keys.sh`
+2. Update policy passphrases if changed (`PASSPHRASE` env var, default `passw0rd`)
+3. Test encryption/decryption
+4. Document passphrase changes
+
+The script feeds the passphrase to pgpkeytool with a delay between the two prompts:
+a plain two-line pipe fails with "Incorrect password".
 
 ## Security Notes
 

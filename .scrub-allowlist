@@ -1,0 +1,4 @@
+# testpgp.com is the fictional domain of the PGP test key identities
+# (Sender/Receiver <...@testpgp.com>), used in policies, flows and test scripts.
+re:.*@testpgp\.com
+testpgp.com
